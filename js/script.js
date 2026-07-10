@@ -57,7 +57,13 @@
   backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
   const burger = $("#hamburger"), links = $("#navLinks");
-  burger.addEventListener("click", () => { burger.classList.toggle("active"); links.classList.toggle("open"); burger.setAttribute("aria-expanded", burger.classList.contains("active")); });
+  burger.addEventListener("click", () => { 
+    burger.classList.toggle("active"); 
+    links.classList.toggle("open"); 
+    const isOpen = burger.classList.contains("active");
+    burger.setAttribute("aria-expanded", isOpen); 
+    document.body.style.overflow = isOpen ? "hidden" : "";
+  });
   $$("#navLinks a").forEach(a => a.addEventListener("click", (e) => {
     const href = a.getAttribute("href");
     if (href.startsWith("#")) {
@@ -65,7 +71,9 @@
       const target = $(href);
       if (target) target.scrollIntoView({ behavior: "smooth" });
     }
-    burger.classList.remove("active"); links.classList.remove("open"); burger.setAttribute("aria-expanded", "false");
+    burger.classList.remove("active"); links.classList.remove("open"); 
+    burger.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
   }));
 
   const sections = $$("section[id]");
