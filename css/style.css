@@ -84,8 +84,10 @@ em{font-style:italic;background:var(--gold-grad);-webkit-background-clip:text;ba
 .navbar{position:sticky;top:0;z-index:100;background:rgba(92, 19, 34, 0.92);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);transition:all .5s var(--ease);border-bottom:1px solid rgba(255,255,255,0.05)}
 .navbar.scrolled{background:rgba(72, 12, 24, 0.98);border-bottom-color:rgba(201,169,110,0.2);box-shadow:0 10px 40px rgba(0,0,0,.2)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:20px 32px;gap:32px}
-.brand{font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:500;letter-spacing:.02em;color:var(--white)}
-.brand span{color:var(--gold);margin:0 4px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:"Cormorant Garamond",serif;font-size:1.7rem;font-weight:500;letter-spacing:.02em;color:var(--white)}
+.brand img{height:50px;width:50px;object-fit:cover;border-radius:50%}
+.brand span{font-size:1.5rem;font-weight:500;color:#FDFCFA}
+.footer .brand{margin-bottom:16px}
 .nav-links{display:flex;gap:36px}
 .nav-links a{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;position:relative;padding:6px 0;transition:color .3s;color:#FDFCFA}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--gold);transition:width .4s var(--ease)}
@@ -137,7 +139,7 @@ em{font-style:italic;background:var(--gold-grad);-webkit-background-clip:text;ba
 @keyframes dropdot{0%{transform:translateY(-50px);opacity:0}30%{opacity:1}100%{transform:translateY(0);opacity:0}}
 
 @media(max-width:900px){
-  .hero-grid{grid-template-columns:1fr;min-height:auto}
+  .hero-grid{grid-template-columns:1fr;min-height:0}
   .hero-aside{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:flex-start}
   .hero-aside .stat-card,.hero-aside .rating-card{width:100%;max-width:340px}
   .hero-media{inset:12px;border-radius:24px}
@@ -180,7 +182,7 @@ em{font-style:italic;background:var(--gold-grad);-webkit-background-clip:text;ba
 .product:hover .product-media img{transform:scale(1.08)}
 .product-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.3));opacity:0;transition:opacity .5s}
 .product:hover .product-media::after{opacity:1}
-.tag-pill{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border:1px solid var(--gold-border);color:var(--gold);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;padding:5px 11px;border-radius:999px;z-index:2}
+.tag-pill{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--gold-border);color:var(--gold);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;padding:5px 11px;border-radius:999px;z-index:2}
 .rank-badge{position:absolute;top:14px;left:14px;font-family:"Cormorant Garamond",serif;font-size:1.6rem;background:var(--gold-grad);color:#fff;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 16px rgba(201,169,110,.3);z-index:2}
 .wish-btn{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;z-index:2;transition:all .3s}
 .wish-btn svg{width:16px;height:16px;fill:none;stroke:var(--text);stroke-width:1.6;transition:all .3s}
@@ -236,6 +238,7 @@ em{font-style:italic;background:var(--gold-grad);-webkit-background-clip:text;ba
 .banner{position:relative;padding:140px 0;background-size:cover;background-position:center;background-attachment:fixed;text-align:center;color:#fff;overflow:hidden}
 .banner::before{content:"";position:absolute;inset:0;border:1px solid rgba(201,169,110,.25);pointer-events:none}
 .banner-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(44,44,44,.78) 0%,rgba(44,44,44,.65) 50%,rgba(44,44,44,.55) 100%)}
+.banner-bg{background-image:url('../assets/banner.jpg')}
 .banner-inner{position:relative;max-width:680px}
 .banner h2{color:#fff;margin:18px 0 18px;text-shadow:0 2px 20px rgba(0,0,0,.2)}
 .banner h2 em{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
